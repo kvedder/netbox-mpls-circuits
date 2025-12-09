@@ -1,0 +1,128 @@
+{% extends 'generic/object.html' %}
+{% load buttons %}
+{% load custom_links %}
+{% load helpers %}
+{% load plugins %}
+{% load render_table from django_tables2 %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'plugins:netbox_mpls_circuits:vplsservicetemplate_list' %}">Service Templates</a></li>
+{% endblock %}
+
+
+{% block controls %}
+<div class="pull-right noprint">
+    <a href="{% url 'plugins:netbox_mpls_circuits:vplsservicetemplate_edit' pk=object.pk %}" class="btn btn-sm btn-warning">
+        <span class="mdi mdi-pencil" aria-hidden="true"></span> Edit
+    </a>
+    <a href="{% url 'plugins:netbox_mpls_circuits:vplsservicetemplate_delete' pk=object.pk %}" class="btn btn-sm btn-danger">
+        <span class="mdi mdi-trash-can-outline" aria-hidden="true"></span> Delete
+    </a>
+</div>
+{% endblock controls %}
+
+
+{% block tabs %}
+<ul class="nav nav-tabs px-3">
+    {% block tab_items %}
+    <li class="nav-item" role="presentation">
+        <a class="nav-link{% if not active_tab %} active{% endif %}" href="{{ object.get_absolute_url }}">{{ object|meta:"verbose_name"|bettertitle }}</a>
+    </li>
+    {% endblock tab_items %}
+    {% if perms.extras.view_objectchange %}
+    <li role="presentation" class="nav-item">
+        <a href="{% url 'plugins:netbox_mpls_circuits:vplsservicetemplate_changelog' pk=object.pk %}" class="nav-link{% if active_tab == 'changelog'%} active{% endif %}">Change Log</a>
+    </li>
+    {% endif %}
+</ul>
+{% endblock tabs %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="card">
+            <h5 class="card-header">
+                Service Template
+            </h5>
+            <div class="card-body">
+                <table class="table table-hover attr-table">
+                    <tr>
+                        <td>Name</td>
+                        <td>
+                            {% if object.name %}
+                            {{ object.name }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Description</td>
+                        <td>
+                            {% if object.description %}
+                            {{ object.description }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ether Type</td>
+                        <td>
+                            {% if object.ether_type %}
+                            {{ object.get_ether_type_display }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Tagging</td>
+                        <td>
+                            {% if object.tagging %}
+                            {{ object.get_tagging_display }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                        <td>Action</td>
+                        <td>
+                            {% if object.action %}
+                            {{ object.get_action_display }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>VLAN ID</td>
+                        <td>
+                            {% if object.vlan_id %}
+                            {{ object.vlan_id }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>VLAN Range</td>
+                        <td>
+                            {% if object.vlan_range %}
+                            {{ object.vlan_range }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+    </div>
+        {% include 'inc/panels/custom_fields.html' %}
+        {% include 'inc/panels/tags.html' %}
+    
+</div>
+{% endblock content %}

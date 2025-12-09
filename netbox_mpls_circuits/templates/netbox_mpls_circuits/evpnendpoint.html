@@ -1,0 +1,250 @@
+{% extends 'generic/object.html' %}
+{% load buttons %}
+{% load custom_links %}
+{% load helpers %}
+{% load plugins %}
+{% load render_table from django_tables2 %}
+
+
+{% block controls %}
+<div class="pull-right noprint">
+    <a href="{% url 'plugins:netbox_mpls_circuits:evpnendpoint_edit' pk=object.pk %}" class="btn btn-sm btn-warning">
+        <span class="mdi mdi-pencil" aria-hidden="true"></span> Edit
+    </a>
+    <a href="{% url 'plugins:netbox_mpls_circuits:evpnendpoint_delete' pk=object.pk %}" class="btn btn-sm btn-danger">
+        <span class="mdi mdi-trash-can-outline" aria-hidden="true"></span> Delete
+    </a>
+</div>
+{% endblock controls %}
+
+
+{% block tabs %}
+<ul class="nav nav-tabs px-3">
+    {% block tab_items %}
+    <li class="nav-item" role="presentation">
+        <a class="nav-link{% if not active_tab %} active{% endif %}" href="{{ object.get_absolute_url }}">{{ object|meta:"verbose_name"|bettertitle }}</a>
+    </li>
+    {% endblock tab_items %}
+    {% if perms.extras.view_objectchange %}
+    <li role="presentation" class="nav-item">
+        <a href="{% url 'plugins:netbox_mpls_circuits:evpnendpoint_changelog' pk=object.pk %}" class="nav-link{% if active_tab == 'changelog'%} active{% endif %}">Change Log</a>
+    </li>
+    {% endif %}
+</ul>
+{% endblock tabs %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="card">
+            <h5 class="card-header">
+                Endpoint
+            </h5>
+            <div class="card-body">
+                <table class="table table-hover attr-table">
+                    <tr>
+                        <td>Name</td>
+                        <td>
+                            {% if object.name %}
+                            {{ object.name }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>MAC Address</td>
+                        <td>
+                            {% if object.mac_address %}
+                            {{ object.mac_address }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Description</td>
+                        <td>
+                            {% if object.description %}
+                            {{ object.description }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Device</td>
+                        <td>
+                            {% if object.device %}
+                            <a href="{{ object.device.get_absolute_url }}">{{ object.device }}</a>
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Sub Interface</td>
+                        <td>
+                            {% if object.sub_interface %}
+                            <a href="{{ object.sub_interface.get_absolute_url }}">{{ object.sub_interface }}</a>
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <h5 class="card-header">
+                Encapsulation
+            </h5>
+            <div class="card-body">
+                 <table class="table table-hover attr-table">
+                    <tr>
+                        <td>Type</td>
+                        <td>
+                            {% if object.encap_vlan_type %}
+                            {{ object.encap_vlan_type }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Outer VLAN IDs</td>
+                        <td>
+                            {% if object.encap_outer_vlanids %}
+                            {{ object.encap_outer_vlanids }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Outer VLAN Ranges</td>
+                        <td>
+                            {% if object.encap_outer_vlanranges %}
+                            {{ object.encap_outer_vlanranges }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                    <td>Inner VLAN IDs</td>
+                        <td>
+                            {% if object.encap_inner_vlanids %}
+                            {{ object.encap_inner_vlanids }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Inner VLAN Ranges</td>
+                        <td>
+                            {% if object.encap_inner_vlanranges %}
+                            {{ object.encap_inner_vlanranges }}
+                            {% else %}
+                            <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                 </table>
+            </div>
+        </div> 
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-4" style="margin-bottom: 16px;">
+            <div class="card">
+                <h5 class="card-header">
+                    Operation
+                </h5>
+                <div class="card-body">
+                    <table class="table table-hover attr-table">
+                        <tr>
+                            <td>Type</td>
+                            <td>
+                                {% if object.oper_type %}
+                                {{ object.oper_type }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% if object.oper_type != 'pop' and object.oper_type != 'pop2tage' %}
+                        <tr>
+                            <td>Translate Type</td>
+                            <td>
+                                {% if object.oper_translate %}
+                                {{ object.oper_translate }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Encapsulation Type</td>
+                            <td>
+                                {% if object.oper_encap_type %}
+                                {{ object.oper_encap_type }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Outer VLAN ID</td>
+                            <td>
+                                {% if object.oper_outer_vlanid %}
+                                {{ object.oper_outer_vlanid }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Outer VLAN Range</td>
+                            <td>
+                                {% if object.oper_outer_vlanrange %}
+                                {{ object.oper_outer_vlanrange }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                        <td>Inner VLAN ID</td>
+                            <td>
+                                {% if object.oper_inner_vlanid %}
+                                {{ object.oper_inner_vlanid }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Inner VLAN Range</td>
+                            <td>
+                                {% if object.oper_inner_vlanrange %}
+                                {{ object.oper_inner_vlanrange }}
+                                {% else %}
+                                <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+        {% include 'inc/panels/custom_fields.html' %}
+        {% include 'inc/panels/tags.html' %}
+
+{% endblock content %}

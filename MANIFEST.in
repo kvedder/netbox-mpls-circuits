@@ -1,0 +1,1 @@
+include netbox_mpls_circuits/templates/netbox_mpls_circuits/*

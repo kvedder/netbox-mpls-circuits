@@ -1,0 +1,162 @@
+{% extends 'generic/object_edit.html' %}
+{% load static %}
+{% load form_helpers %}
+
+{% block form  %}
+ <div class="card">
+    {% render_field form.name %}
+    {% render_field form.description %}
+    {% render_field form.device %}
+    {% render_field form.mac_address %}
+    {% render_field form.sub_interface %}
+ </div>
+ <div class="card">
+    <h5 class="card-header">Encapsulation</h5>
+    {% render_field form.encap_vlan_type %}
+    {% render_field form.encap_outer_vlanids %}
+    {% render_field form.encap_outer_vlanranges %}
+    {% render_field form.encap_inner_vlanids %}
+    {% render_field form.encap_inner_vlanranges %}
+ </div>
+ <div class="card">
+    <h5 class="card-header">Operations</h5>
+    {% render_field form.oper_type %}
+    <span id="translate" style="display: none;">{% render_field form.oper_translate %}</span>
+    <span id="ranges" style="display:none;">  
+        {% render_field form.oper_encap_type %}
+        <span class="outer" style="display: none;">{% render_field form.oper_outer_vlanid %}</span>
+        <span class="outer" style="display: none;">{% render_field form.oper_outer_vlanrange %}</span>
+        <span class="inner" style="display: none;">{% render_field form.oper_inner_vlanid %}</span>
+        <span class="inner" style="display: none;">{% render_field form.oper_inner_vlanrange %}</span>
+    </span>
+ </div>
+
+
+ <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var op_type_dropdown = document.getElementById('id_oper_type');
+        var vlan_inputs = document.getElementById('ranges');
+        var translate_dropdown = document.getElementById('translate');
+        let vlan_inputs_values = vlan_inputs.querySelectorAll('input');
+        var op_translate_input = document.getElementById('id_oper_translate');
+        
+        if (op_type_dropdown.value == 'translate'){
+            console.log('translate')
+            translate_dropdown.style.display = '';
+
+            if(op_translate_input.value == '1-to-1'){
+                console.log('1-to-1')
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+            })
+            }
+            if(op_translate_input.value == '1-to-2'){
+                console.log('1-to-2')
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                })
+                document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = '';
+                })
+
+            }
+            if(op_translate_input.value == '2-to-1'){
+                console.log('2-to-1')
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                });
+            }
+            if(op_translate_input.value == '2-to-2'){
+                console.log('2-to-2')
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                })
+                document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = '';
+                })
+            }
+        }
+
+        if (op_type_dropdown.value == 'push'){
+            vlan_inputs.style.display = '';
+        }
+        op_type_dropdown.addEventListener('change', function(){
+            var op_type_value = this.value;
+            vlan_inputs.style.display = 'none';
+            document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = 'none';
+            })
+            document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = 'none';
+            })
+            vlan_inputs_values.forEach(input => {
+                input.value = '';
+            })
+
+            if (op_type_value == 'push' ){
+                vlan_inputs.style.display = '';
+                translate_dropdown.style.display = 'none';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                })
+            }
+            if (op_type_value == 'translate'){
+                translate_dropdown.style.display = '';
+            }
+        })
+
+        op_translate_input.addEventListener('change', function(){
+            var val = this.value;
+            vlan_inputs.style.display = 'none';
+            document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = 'none';
+            })
+            document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = 'none';
+            })
+                vlan_inputs_values.forEach(input => {
+                    input.value = '';
+                })
+
+            if (val == '1-to-1'){
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+            })
+            }
+            if (val == '1-to-2'){
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                })
+                document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = '';
+                })
+
+            }
+            if (val == '2-to-1'){
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                });
+            }
+            if (val == '2-to-2'){
+                vlan_inputs.style.display = '';
+                document.querySelectorAll('.outer').forEach(element => {
+                element.style.display = '';
+                })
+                document.querySelectorAll('.inner').forEach(element => {
+                element.style.display = '';
+                })
+            }
+
+        });
+
+
+    })
+ </script>
+{% endblock %}
